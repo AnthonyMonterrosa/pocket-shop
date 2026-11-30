@@ -1,0 +1,46 @@
+---
+import Nav from '../components/Nav';
+import { site } from '../config/site';
+import '../styles/global.css';
+const { title = site.name, description = site.description } = Astro.props;
+const year = new Date().getUTCFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#112c4b" />
+    <title>{title} | Pocket Shop</title>
+    <!-- Attach the image fallback handler before any product images begin loading. -->
+    <script is:inline>
+      document.addEventListener('error', (event) => {
+        const image = event.target;
+        if (!(image instanceof HTMLImageElement)) return;
+        const fallback = image.dataset.fallback;
+        if (!fallback || image.dataset.fallbackApplied === 'true') return;
+        image.dataset.fallbackApplied = 'true';
+        image.src = fallback;
+      }, true);
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header><Nav client:load /></header>
+    <main id="main"><slot /></main>
+    <footer id="contact-info" class="footer">
+      <div class="container footer-grid">
+        <div><p class="eyebrow">POCKET SHOP</p><h2>Pocket Shop handles<br/>stocking and service.</h2><p>Self-service smart coolers for workplaces and shared spaces.</p></div>
+        <div><h3>Get in touch</h3>
+          <address>
+            {site.phone ? <p>Phone: <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a></p> : <p>Phone: coming soon</p>}
+            {site.email ? <p>Email: <a href={`mailto:${site.email}`}>{site.email}</a></p> : <p>Email: coming soon</p>}
+          </address>
+          <a href="/contact/">Send a message <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="container footer-bottom">© {year} Pocket Shop. All rights reserved. <span>Smart cooler models shown are manufactured by HAHA Vending.</span></div>
+    </footer>
+  </body>
+</html>

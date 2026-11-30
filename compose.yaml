@@ -1,0 +1,60 @@
+name: pocket-shop
+services:
+  web:
+    build:
+      context: .
+      args:
+        PUBLIC_CONTACT_EMAIL: ${PUBLIC_CONTACT_EMAIL:-}
+        PUBLIC_CONTACT_PHONE: ${PUBLIC_CONTACT_PHONE:-}
+        PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://example.com}
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:-localhost}
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: ./server/PocketShop.Api
+    restart: unless-stopped
+    environment:
+      DATA_PATH: /data
+      TRUST_CADDY_CLIENT_IP: "true"
+      RUN_MIGRATIONS_ON_START: "true"
+      ConnectionStrings__Contacts: "Host=db;Port=5432;Database=${POSTGRES_DB:-pocketshop};Username=${POSTGRES_USER:-pocketshop};Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+    volumes:
+      - api_data:/data
+    expose:
+      - "8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pocketshop}
+      POSTGRES_USER: ${POSTGRES_USER:-pocketshop}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    expose:
+      - "5432"
+
+volumes:
+  postgres_data:
+  api_data:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm';
+---
+<Base title="Contact Us" description="Ask Pocket Shop about a fully managed smart vending service for your location.">
+  <div class="container form-wrap contact-page-form-wrap">
+    <ContactForm client:load />
+  </div>
+</Base>

@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import EquipmentCarousel from '../components/EquipmentCarousel';
+import { findModel } from '../data/models';
+import '../styles/home.css';
+
+const hero = findModel('ultra-1200')!;
+const equipmentExamples = [
+  findModel('pro-542')!,
+  findModel('mini-360')!,
+  findModel('ultra-1200')!,
+  findModel('freezer-550')!,
+  findModel('plus-440')!,
+  findModel('max-620')!,
+  findModel('max-620s')!,
+];
+---
+<Base title="Smart Vending Services, Hassle Free" description="Pocket Shop supplies, stocks, and manages self-service vending equipment for workplaces and shared spaces. Convenient snacks and drinks without inventory or equipment management on your end.">
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="hero-grid container">
+      <div class="hero-message">
+        <h1 id="home-title">Smart vending<br/>services,<br/><em>hassle free.</em></h1>
+        <p class="hero-lead">Give employees, customers, and visitors convenient access to drinks and snacks. Pocket Shop provides and manages the equipment, products, and restocking, so your business does not have to.</p>
+        <ul class="hero-benefits" aria-label="Smart cooler conveniences">
+          <li><span class="check-icon" aria-hidden="true">✓</span> Convenient drinks and snacks available on site</li>
+          <li><span class="check-icon" aria-hidden="true">✓</span> Easy self-service shopping for employees and visitors</li>
+          <li><span class="check-icon" aria-hidden="true">✓</span> Popular product requests welcomed, subject to availability</li>
+          <li><span class="check-icon" aria-hidden="true">✓</span> Equipment, inventory, and routine service managed by Pocket Shop</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="button button-primary home-primary" href="/contact/">Request information <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-showcase">
+        <div class="hero-orbit orbit-one" aria-hidden="true"></div><div class="hero-orbit orbit-two" aria-hidden="true"></div>
+        <div class="hero-photo-card">
+          <img src={hero.image} data-fallback={hero.fallbackImage} alt="HAHA Vending Ultra 1200 double-door glass-front smart cooler stocked with drinks and snacks" width="900" height="1100" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" />
+          <span class="hero-photo-caption">DOUBLE-DOOR SMART COOLER <strong>ULTRA 1200</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="experience-section section container" id="experience" aria-labelledby="experience-heading">
+    <div class="home-section-head">
+      <div><p class="eyebrow dark">HOW IT WORKS</p><h2 id="experience-heading">Three steps to<br/><em>checkout.</em></h2></div>
+      <p class="section-aside">Use a supported payment method to unlock the cooler, select the items you want, and close the door. The system records the items taken and processes the purchase.</p>
+    </div>
+    <ol class="experience-steps">
+      <li class="experience-step">
+        <span class="experience-num">01</span>
+        <div class="experience-symbol" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="13" y="15" width="38" height="31" rx="6" stroke="currentColor" stroke-width="2.5"/><path d="M25 50h14M32 46v4M24 29c4-6 12-6 16 0M28 33c2-3 6-3 8 0M32 37h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+        <h3>Tap to open</h3><p>Use a supported card or mobile wallet at the reader to unlock the cooler.</p>
+      </li>
+      <li class="experience-step">
+        <span class="experience-num">02</span>
+        <div class="experience-symbol" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M19 28V14a4 4 0 0 1 8 0v14-7a4 4 0 0 1 8 0v6-3a4 4 0 0 1 8 0v5a4 4 0 0 1 8 0v12c0 11-7 17-17 17H30c-9 0-13-6-16-12l-5-10a5 5 0 0 1 9-5l5 7" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+        <h3>Select your items</h3><p>Open the door and take what you need. There is no product code or spiral dispenser.</p>
+      </li>
+      <li class="experience-step">
+        <span class="experience-num">03</span>
+        <div class="experience-symbol" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="2.5"/><path d="m19 32 9 9 18-19" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Close and pay</h3><p>Close the door. The cooler identifies the selected items and completes checkout.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="design-story" aria-labelledby="design-heading">
+    <div class="container design-story-grid">
+      <div class="design-carousel-wrap">
+        <EquipmentCarousel models={equipmentExamples} variant="feature" label="Managed vending equipment examples" client:load />
+      </div>
+      <div class="design-story-copy">
+        <p class="eyebrow">PLACEMENT THAT WORKS FOR YOU</p>
+        <h2 id="design-heading">Refreshments that fit<br/><em>your location.</em></h2>
+        <p class="design-intro">We recommend a vending setup based on your space and the people you serve. Pocket Shop provides the equipment and takes care of day-to-day operation.</p>
+        <div class="design-feature"><span class="design-feature-index">01</span><div><h3>Easy access for your people</h3><p>Employees and visitors can choose refreshments directly, without needing a cashier.</p></div></div>
+        <div class="design-feature"><span class="design-feature-index">02</span><div><h3>Products people want</h3><p>We manage the selection and can accommodate requested favorites when available.</p></div></div>
+        <div class="design-feature"><span class="design-feature-index">03</span><div><h3>Managed from placement onward</h3><p>We handle stock monitoring, replenishment, and routine equipment upkeep.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-story" id="service" aria-labelledby="service-heading">
+    <div class="container service-story-grid">
+      <div><p class="eyebrow dark">PLACEMENT AND SERVICE</p><h2 id="service-heading">Stocking and<br/><em>service included.</em></h2><p>Pocket Shop selects the products, monitors inventory, handles restocking, and maintains the cooler. You can request specific items, and there is no inventory to manage on your end.</p><a class="inline-arrow-link" href="/contact/">Ask about placement <span aria-hidden="true">↗</span></a></div>
+      <div class="service-checklist"><div><span aria-hidden="true">01</span><h3>Placement planning</h3><p>We recommend a cooler suited to your location and the number of people using it.</p></div><div><span aria-hidden="true">02</span><h3>Product selection</h3><p>We manage the regular selection. If your team has favorite snacks or drinks, let us know and we can include requested items when available.</p></div><div><span aria-hidden="true">03</span><h3>Ongoing operation</h3><p>Pocket Shop manages restocking and routine cooler upkeep.</p></div></div>
+    </div>
+  </section>
+
+  <section class="final-invite container" aria-labelledby="invite-heading">
+    <div class="invite-glow" aria-hidden="true"></div>
+    <div class="invite-copy"><p class="eyebrow">CONTACT POCKET SHOP</p><h2 id="invite-heading">Offer more convenience.<br/><em>Not more work.</em></h2><p>Tell us about your workplace or business and the people you serve. We will discuss a managed vending setup that fits your needs.</p><a class="button button-primary" href="/contact/">Contact Pocket Shop <span aria-hidden="true">↗</span></a></div>
+  </section>
+</Base>

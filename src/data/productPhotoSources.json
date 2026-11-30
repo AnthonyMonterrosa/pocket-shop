@@ -1,0 +1,46 @@
+{
+  "mini-360": {
+    "url": "https://geniusvend.com/cdn/shop/files/HAHA360Front.png?v=1784067610&width=3840",
+    "sourcePage": "https://geniusvend.com/products/haha-mini-360-ai-smart-cooler",
+    "format": "png",
+    "credit": "Genius Vend / HAHA Vending"
+  },
+  "plus-440": {
+    "url": "https://cdn.shopify.com/s/files/1/0736/9716/5529/files/440-Front_View-Black_Interior_2cc9eb31-769d-4a23-9967-074421ca36a2.png?v=1760721207&width=2000",
+    "sourcePage": "https://vendguys.com/pages/haha-vending-feature-page",
+    "format": "png",
+    "credit": "Vend Guys / HAHA Vending"
+  },
+  "pro-542": {
+    "url": "https://vendguys.com/cdn/shop/files/542-Front_View-Black_Interior.png?v=1760033894&width=713",
+    "sourcePage": "https://vendguys.com/products/haha-smart-cooler-pro-us542ct-3",
+    "format": "png",
+    "credit": "Vend Guys / HAHA Vending"
+  },
+  "freezer-550": {
+    "url": "https://vendguys.com/cdn/shop/files/550-Front_View-Black_Interior.png?v=1760033593&width=1445",
+    "sourcePage": "https://vendguys.com/products/haha-smart-cooler-freezer-us550ct",
+    "format": "png",
+    "credit": "Vend Guys / HAHA Vending"
+  },
+  "max-620": {
+    "url": "https://cdn.shopify.com/s/files/1/0734/7532/6200/files/620_A_-01_20792ae5-c122-43c3-acd3-b2ea80a7aae5.jpg?v=1767963600",
+    "sourcePage": "https://www.hahavendingstore.com/products/haha-ai-vending-max-620-cashless-smart-refrigerated-combo-with-420-bottles-spaces",
+    "format": "jpg",
+    "credit": "HAHA Vending Store",
+    "notes": "Dealer information artwork; for provenance only. The website uses the bundled, front-facing local photograph instead."
+  },
+  "max-620s": {
+    "url": "https://static.wixstatic.com/media/b93e2f_8b00b2c94f53468caa11572dc8a6b251~mv2.png/v1/fill/w_536%2Ch_541%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/b93e2f_8b00b2c94f53468caa11572dc8a6b251~mv2.png",
+    "sourcePage": "https://www.munchiemomandsodapop.com/product-page/haha-max-620",
+    "format": "png",
+    "credit": "Austin Vending / HAHA Vending",
+    "notes": "Dealer information artwork; for provenance only. The website uses the bundled, front-facing local photograph instead."
+  },
+  "ultra-1200": {
+    "url": "https://vendguys.com/cdn/shop/files/1200-Front_View-Black_Interior.png?v=1760033433&width=1946",
+    "sourcePage": "https://vendguys.com/products/haha-smart-cooler-ultra-us1200ct",
+    "format": "png",
+    "credit": "Vend Guys / HAHA Vending"
+  }
+}

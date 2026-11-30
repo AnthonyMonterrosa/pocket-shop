@@ -1,0 +1,29 @@
+name: verify
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: python3 -m pip install PyYAML
+      - run: python3 -m unittest discover -s tests -p test_structure.py -v
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet test server/PocketShop.Api.Tests/PocketShop.Api.Tests.csproj -c Release
+      - run: dotnet publish server/PocketShop.Api/PocketShop.Api.csproj -c Release -o /tmp/pocket-shop-api
