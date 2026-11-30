@@ -81,7 +81,3 @@ databases:
     diskSizeGB: 1
     postgresMajorVersion: "18"
     region: ohio
-    plan: 0.1c-256mb
-    diskSizeGB: 1
-    postgresMajorVersion: "17"
-    region: ohio
