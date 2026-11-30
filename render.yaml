@@ -4,20 +4,22 @@
 # Deploy the AM Woodworks Blueprint only AFTER creating the amwoodworks database.
 # Docker Compose remains a LOCAL/self-hosted independent environment.
 # See DEPLOY_GITHUB_RENDER.md. Change sample URLs/origins for custom domains.
+# Pocket Shop frontend, API, and shared PostgreSQL instance.
 services:
   - type: web
     name: pocket-shop-web
     runtime: static
+    domains:
+      - pocket-shop.info
     buildCommand: npm ci --no-audit --no-fund && npm run build
     staticPublishPath: ./dist
     envVars:
       - key: NODE_VERSION
         value: "24"
       - key: PUBLIC_SITE_URL
-        value: https://pocket-shop-web.onrender.com
+        value: https://pocket-shop.info
       - key: PUBLIC_API_BASE_URL
-        value: https://pocket-shop-api.onrender.com
-      # Public-facing business contacts (not secrets).
+        value: https://api.pocket-shop.info
       - key: PUBLIC_CONTACT_EMAIL
         value: contact@pocket-shop.info
       - key: PUBLIC_CONTACT_PHONE
@@ -39,6 +41,8 @@ services:
   - type: web
     name: pocket-shop-api
     runtime: docker
+    domains:
+      - api.pocket-shop.info
     plan: 0.5c-512mb
     region: ohio
     numInstances: 1
@@ -59,23 +63,24 @@ services:
         value: "false"
       - key: TRUST_CADDY_CLIENT_IP
         value: "false"
-      # Fallback connection-IP limit may aggregate traffic behind Render's proxy.
       - key: CONTACT_RATE_LIMIT_PER_MINUTE
         value: "60"
       - key: ALLOWED_ORIGINS
-        value: https://pocket-shop-web.onrender.com
+        value: https://pocket-shop-web.onrender.com,https://pocket-shop.info,https://www.pocket-shop.info
       - key: DATABASE_URL
         fromDatabase:
           name: pocket-shop-db
           property: connectionString
 
-# Exactly one paid PostgreSQL INSTANCE for both websites. Do not add an am-woodworks-db instance.
-# After this Blueprint deploys, use Render's PSQL Command: CREATE DATABASE amwoodworks;
-# The AM Woodworks API uses the same internal host/credentials but /amwoodworks URL suffix.
+# Shared PostgreSQL instance for Pocket Shop and AM Woodworks.
 databases:
   - name: pocket-shop-db
     databaseName: pocketshop
     user: pocketshop
+    plan: 0.1c-256mb
+    diskSizeGB: 1
+    postgresMajorVersion: "17"
+    region: ohio
     plan: 0.1c-256mb
     diskSizeGB: 1
     postgresMajorVersion: "17"
