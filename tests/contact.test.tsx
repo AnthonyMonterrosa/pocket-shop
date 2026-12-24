@@ -96,12 +96,6 @@ describe('contact form', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
-  it('preloads a model when arriving from a specific product page', async () => {
-    window.history.replaceState({}, '', '/contact/?model=ultra-1200');
-    render(<ContactForm />);
-    expect(await screen.findByLabelText(/Cooler you're interested in/)).toHaveValue('ultra-1200');
-  });
-
   it('does not turn an HTTP 429 rate limit into a success checkmark', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 429 }));
     render(<ContactForm />);

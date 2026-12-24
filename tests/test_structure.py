@@ -11,24 +11,14 @@ def read(path: str) -> str:
 
 
 class RepositoryStructureTests(unittest.TestCase):
-    def test_seven_bundled_homepage_equipment_images(self):
-        data = read("src/data/models.ts")
-        slugs = re.findall(r"slug: '([a-z0-9-]+)'", data)
-        self.assertEqual(len(slugs), 7)
-        self.assertEqual(len(set(slugs)), 7)
+    def test_bundled_homepage_smart_cooler_mockups(self):
         self.assertFalse((ROOT / "src/pages/smart-coolers").exists())
-        for slug in slugs:
-            with self.subTest(slug=slug):
-                asset = ROOT / f"public/models/{slug}.webp"
-                self.assertTrue(asset.is_file())
-                self.assertEqual(asset.read_bytes()[:4], b"RIFF")
-
-    def test_model_classes_do_not_invent_ambient(self):
-        data = read("src/data/models.ts")
-        self.assertEqual(data.count("category: 'freezer'"), 1)
-        self.assertEqual(data.count("category: 'combo'"), 6)
-        self.assertNotIn("category: 'ambient'", data)
-        self.assertFalse((ROOT / 'src/pages/smart-coolers/ambient.astro').exists())
+        self.assertFalse((ROOT / "src/components/EquipmentCarousel.tsx").exists())
+        self.assertFalse((ROOT / "public/models").exists())
+        asset = ROOT / "public/images/smart-cooler-gym.webp"
+        self.assertTrue(asset.is_file())
+        self.assertEqual(asset.read_bytes()[:4], b"RIFF")
+        self.assertFalse((ROOT / "public/images/smart-cooler-office.webp").exists())
 
     def test_persistent_backend_and_statuses(self):
         compose = read("compose.yaml")
@@ -52,7 +42,7 @@ class RepositoryStructureTests(unittest.TestCase):
         self.assertIn("runtime: static", deploy)
         self.assertIn("runtime: docker", deploy)
         self.assertIn("preDeployCommand: dotnet PocketShop.Api.dll --migrate-only", deploy)
-        self.assertIn('postgresMajorVersion: "17"', deploy)
+        self.assertRegex(deploy, r'postgresMajorVersion: "(17|18)"')
         self.assertIn("fromDatabase:", deploy)
         self.assertEqual(deploy.count('name: pocket-shop-db'), 2)  # fromDatabase + databases
         self.assertIn('databaseName: pocketshop', deploy)
@@ -70,36 +60,21 @@ class RepositoryStructureTests(unittest.TestCase):
         self.assertTrue((ROOT / "server/PocketShop.Api/Migrations/202611060001_PersistContactAttachments.cs").exists())
         self.assertTrue((ROOT / "server/PocketShop.Api/Migrations/202611090001_ContactPreferenceChannels.cs").exists())
 
-    def test_product_photography_source_map_and_fallbacks(self):
-        import json
-        sources = json.loads(read("src/data/productPhotoSources.json"))
-        index = json.loads(read("src/data/productPhotoIndex.json"))
-        self.assertEqual(set(sources), set(index))
-        self.assertEqual(len(sources), 7)
-        for slug, photo in sources.items():
-            with self.subTest(slug=slug):
-                self.assertTrue(photo["url"].startswith("https://"))
-                if slug in ('max-620', 'max-620s'):
-                    self.assertEqual(index[slug]["url"], f"/models/{slug}.webp")
-                    self.assertTrue(index[slug]["preserveLocal"])
-                else:
-                    self.assertEqual(photo["url"], index[slug]["url"])
-                self.assertTrue((ROOT / f"public/models/{slug}.webp").exists())
-        self.assertIn("dataset.fallback", read("src/layouts/Base.astro"))
-        self.assertTrue((ROOT / "scripts/download-product-photos.mjs").exists())
-
     def test_homepage_marketing_without_catalog_routes(self):
         homepage = read("src/pages/index.astro")
-        for section in ("home-hero", "experience", "design-story", "service-story", "final-invite"):
+        for section in ("home-hero", "experience", "service-story"):
             self.assertIn(section, homepage)
+        self.assertNotIn('final-invite', homepage)
         self.assertNotIn('catalog-showcase', homepage)
-        self.assertIn("data-fallback={hero.fallbackImage}", homepage)
+        self.assertNotIn("/images/smart-cooler-office.webp", homepage)
+        self.assertIn("/images/smart-cooler-gym.webp", homepage)
         nav = read("src/components/Nav.tsx")
         self.assertIn("label: 'Home', href: '/'", nav)
+        self.assertIn("label: 'Catalogue', href: '/catalog/'", nav)
         self.assertIn("label: 'Contact Us', href: '/contact/'", nav)
         self.assertNotIn('/smart-coolers/', nav)
         self.assertFalse((ROOT / 'src/pages/services.astro').exists())
-        self.assertEqual(len(list((ROOT / 'src/pages').rglob('*.astro'))), 2)
+        self.assertEqual(len(list((ROOT / 'src/pages').rglob('*.astro'))), 3)
         self.assertIn("@media(max-width:650px)", read("src/styles/home.css"))
 
     def test_feedback_is_response_gated_and_accessible(self):

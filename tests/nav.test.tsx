@@ -5,10 +5,14 @@ import Nav from '../src/components/Nav';
 afterEach(cleanup);
 
 describe('service-only navigation', () => {
-  it('offers only Home and Contact Us, without a model catalog', () => {
+  it('offers Home, Catalog, and Contact Us without equipment model submenus', () => {
     render(<Nav />);
-    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
-    expect(screen.getByRole('link', { name: 'Contact Us' })).toHaveAttribute('href', '/contact/');
+    const links = screen.getAllByRole('link').filter(link => !link.classList.contains('brand'));
+    expect(links.map(link => [link.textContent, link.getAttribute('href')])).toEqual([
+      ['Home', '/'],
+      ['Catalogue', '/catalog/'],
+      ['Contact Us', '/contact/'],
+    ]);
     expect(screen.getByRole('navigation', { name: 'Primary navigation' })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Smart Coolers|Models|Combo|Freezer|Services|About/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /submenu|expand/i })).not.toBeInTheDocument();

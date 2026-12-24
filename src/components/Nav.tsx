@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react';
 /** The public website promotes a fully managed service, not machine sales. */
 const links = [
   { label: 'Home', href: '/' },
+  { label: 'Catalogue', href: '/catalog/' },
   { label: 'Contact Us', href: '/contact/' },
 ] as const;
 

@@ -144,7 +144,7 @@ body{background:var(--ps-white);color:var(--ps-ink)}
 .site-nav{background:var(--ps-navy);color:var(--ps-white);border-bottom:1px solid #31516c}
 .site-nav .brand{color:var(--ps-white);letter-spacing:-.055em}
 .site-nav .brand span{color:var(--ps-aqua);margin-left:.09em}
-.site-nav .nav-link,.site-nav .nav-expand{color:inherit}
+.site-nav .nav-link,.site-nav .nav-expand,.site-nav .mobile-toggle{color:inherit}
 .site-nav .nav-link:hover,.site-nav .nav-link:focus-visible,
 .site-nav .nav-category:hover,.site-nav .nav-category:focus-within,
 .site-nav .nav-category .nav-link:hover,.site-nav .nav-category .nav-link:focus-visible,

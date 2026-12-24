@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCatalog from '../components/ProductCatalog';
+import '../styles/home.css';
+import '../styles/catalog.css';
+---
+<Base
+  title="Product Catalogue"
+  description="Browse Pocket Shop's full lineup of chilled drinks, energy drinks, iced coffee, snacks, protein bars, meat sticks, nuts, and treats."
+>
+  <section class="catalog-header container" aria-labelledby="catalog-title">
+    <h1 id="catalog-title">Product <em>catalogue.</em></h1>
+    <p class="catalog-lead">Browse our regular lineup of chilled beverages, snacks, protein options, and treats. Have favorites your team or customers want stocked? Let us know and we can include requested items when available.</p>
+  </section>
+
+  <section class="catalog-content container" aria-label="Full product list">
+    <ProductCatalog client:load />
+  </section>
+</Base>

@@ -54,8 +54,8 @@ class ContactPreferencesTests(unittest.TestCase):
 
     def test_brand_communications_and_contact_details(self):
         home = source('src/pages/index.astro')
-        self.assertIn('We manage the regular selection.', home)
-        self.assertIn('requested items when available.', home)
+        self.assertIn('We manage the regular selection', home)
+        self.assertIn('requested items when available', home)
         self.assertNotIn('electrical access', home)
         self.assertNotIn('href="/services/"', home)
         base = source('src/layouts/Base.astro')

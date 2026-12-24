@@ -131,3 +131,32 @@
 @media(max-width:900px){.home-hero h1{font-size:clamp(3rem,6.2vw,5.25rem)}}
 @media(max-width:650px){.home-hero h1{font-size:clamp(2.45rem,9.25vw,3.55rem)}}
 @media(max-width:390px){.home-hero h1{font-size:2.4rem}}
+
+/* December 2026: full-width customer smart cooler hero photo and streamlined sections. */
+.hero-grid{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);min-height:680px}
+.home-hero{min-height:680px}
+.hero-showcase{min-height:460px}
+.hero-photo-card{width:100%;max-width:580px;height:auto;min-height:0;margin:48px 0;padding:0;overflow:hidden;border-radius:22px;transform:none}
+.hero-photo-media{width:100%;aspect-ratio:3/2;overflow:hidden;background:#101923}
+.hero-photo-card img{width:100%;height:100%;flex:none;object-fit:cover;filter:none}
+.hero-photo-gym{object-position:54% 44%}
+.hero-photo-caption{padding:16px 20px;border-top:1px solid var(--ps-border);background:var(--ps-white)}
+.home-section-head h2,.service-story h2,.final-invite h2{margin-top:0}
+.service-story{padding:64px 0 76px;border-bottom:0}
+.service-story-single{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(24px,5vw,64px);align-items:end}
+.service-story-body p{line-height:1.8;font-size:1.06rem;color:var(--ps-body);margin:0}
+.product-hits{margin-top:32px}
+.product-hits-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.product-hit-card{background:var(--ps-white);border:1px solid var(--ps-border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
+.product-hit-card:hover{transform:translateY(-2px);box-shadow:0 10px 22px #112c4b12}
+.product-hit-media{aspect-ratio:1/1;background:var(--ps-white);display:grid;place-items:center;padding:10px 10px 4px}
+.product-hit-media img{display:block;width:100%;height:100%;object-fit:contain}
+.product-hit-label{padding:4px 8px 11px;text-align:center;font-family:Manrope,system-ui,sans-serif;font-size:.8rem;font-weight:800;letter-spacing:-.02em;color:var(--ps-ink);line-height:1.25}
+.product-hits-footer{margin-top:22px;display:flex;justify-content:flex-end}
+@media(max-width:1120px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero-photo-card{max-width:530px}}
+@media(max-width:1020px){.product-hits-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;min-height:auto}.home-hero{min-height:auto}.hero-showcase{min-height:0;padding-bottom:56px}.hero-photo-card{width:100%;max-width:620px;height:auto;min-height:0;margin:16px auto 0}.service-story-single{grid-template-columns:1fr;gap:20px;align-items:start}}
+@media(max-width:650px){.hero-showcase{min-height:0;padding-bottom:44px}.hero-photo-card{width:100%;height:auto;min-height:0;margin:12px 0 0}.hero-photo-caption{padding:14px 16px;font-size:.78rem;flex-wrap:wrap}.service-story{padding:52px 0}.product-hits{margin-top:24px}.product-hits-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.product-hit-media{padding:8px 8px 2px}.product-hit-label{font-size:.74rem;padding:4px 6px 10px}}
+@media(max-width:390px){.hero-photo-card{width:100%}}
+@media(prefers-reduced-motion:reduce){.product-hit-card:hover{transform:none}}
+
